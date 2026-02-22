@@ -1,0 +1,63 @@
+services:
+
+  server:
+    build: ./backend-v1
+    container_name: TrackItNow-backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    
+    networks:
+      - fullstack-net
+    volumes:
+      - ./backend-v1:/backend-app
+    environment:
+      database_name : "trackitnow-db"
+      database_user : "admin"
+      database_password : "password"
+      database_host : "db"
+      SECRET_KEY : "ff6caa249909d78c1bd427dd75aa9e5d21f7007e660b3afb60eea04f40608b23"
+      PYTHONUNBUFFERED: "1"
+    restart : unless-stopped
+  
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: "admin"
+      POSTGRES_PASSWORD: "password"
+      POSTGRES_DB: "trackitnow-db"
+    networks:
+      - fullstack-net
+    volumes:
+     - postgres_data:/var/lib/postgresql/data
+    restart : unless-stopped
+    
+  
+  redis:
+    image: redis:7
+    container_name: redis_cache
+    networks:
+      - fullstack-net
+    restart : unless-stopped
+  
+  client:
+    build: ./frontend-v1/frontend
+    container_name: TrackItNow-frontend
+    ports:
+      - "5174:3000"
+    
+    depends_on:
+      - server
+    networks:
+      - fullstack-net
+    restart : unless-stopped
+   
+networks:
+  fullstack-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
