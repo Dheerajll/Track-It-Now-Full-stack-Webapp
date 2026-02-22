@@ -184,7 +184,7 @@ useEffect(() => {
     if (socketRef.current) return;
 
     socketRef.current = new WebSocket(
-      `ws://localhost:8000/api/parcel/receive_notification/${user.id}?token=${token}`
+      `ws://localhost/ws/parcel/receive_notification/${user.id}?token=${token}`
     );
     // socketRef.current = new WebSocket(
     //   `${BACKEND_WEBSOCKET}/api/parcel/receive_notification/${user.id}?token=${token}`

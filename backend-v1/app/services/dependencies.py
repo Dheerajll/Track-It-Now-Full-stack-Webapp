@@ -97,10 +97,13 @@ async def get_current_user(token:str=Depends(outh2_scheme),usersrepo:UsersRepo=D
     try:
         payload = token_manager.decode_token(token)
         email = payload.get("email")
-        if email:
-            user =  await usersrepo.get(email=email)
-            if user:
-                return UserOut(**dict(user))
+        if not email:
+            raise HTTPException(status=404,detail="No email found")
+        
+        user =  await usersrepo.get(email=email)
+        if not user:
+            raise HTTPException(status=404,detail="No email found")
+        return UserOut(**dict(user))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error while getting current user. {e}")
     

@@ -7,12 +7,11 @@ from app.services.dependencies import get_delivery_repo
 
 
 router = APIRouter(
-    prefix="/agent",
     tags=["agents"]
 )
 
 
-@router.websocket("/go-online/{user_id}")
+@router.websocket("/ws/agent/go-online/{user_id}")
 async def agent_go_online(user_id :str, websocket:WebSocket):
     token = websocket.query_params.get("token")
     if token:
@@ -21,7 +20,7 @@ async def agent_go_online(user_id :str, websocket:WebSocket):
         "message":"No token given in websocket query param"
     }
 
-@router.websocket("/search-agents/{user_id}")
+@router.websocket("/ws/agent/search-agents/{user_id}")
 async def search_agents(user_id :str, websocket:WebSocket):
     token = websocket.query_params.get("token")
     lat = websocket.query_params.get("lat")
@@ -37,6 +36,6 @@ async def search_agents(user_id :str, websocket:WebSocket):
         "message":"No token given in websocket query param"
     }
 
-@router.get("/deliveries")
+@router.get("/api/agent/deliveries")
 async def get_all_deliveries(agent_id:int,delivery_repo:DeliveryRepo=Depends(get_delivery_repo)):
    return await get_agents_deliveries(agent_id,delivery_repo)

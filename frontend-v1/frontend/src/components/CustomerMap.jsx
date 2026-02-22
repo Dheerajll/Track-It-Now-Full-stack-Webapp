@@ -50,7 +50,7 @@ function CustomerMap({ parcelId}) {
 
     console.log("CustomerMap: connecting WebSocket…");
     const ws = new WebSocket(
-      `ws://localhost:8000/api/agent/search-agents/${user.id}` +
+      `ws://localhost/ws/agent/search-agents/${user.id}` +
       `?lat=${customerLocation.lat}&lng=${customerLocation.lng}&token=${token}`
     );
     // const ws = new WebSocket(

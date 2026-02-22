@@ -91,7 +91,9 @@ class ParcelRepo:
         if parcels:
             parcels_out = [Parcel(**dict(parcel)) for parcel in parcels]
         else:    
-            parcels_out = []
+            parcels_out = {
+                "message":"Parcels created."
+            }
         return parcels_out
 
     async def get_parcel_to_receive(self,receiver_id :int):
@@ -109,7 +111,9 @@ class ParcelRepo:
         if parcels:
             parcels_out = [Parcel(**dict(parcel)) for parcel in parcels]
         else:
-            parcels_out = []
+            parcels_out = {
+                "message":"No parcels have been created for you."
+            }
         return parcels_out
     
     async def get_one_parcel(self,parcel_id :int):

@@ -42,7 +42,7 @@ useEffect(() => {
     if (!user?.id || !token || !agentAssignment?.tracking_code) return;
 
     const socket = new WebSocket(
-      `ws://localhost:8000/api/track/live-share/${user.id}/${agentAssignment.tracking_code}?token=${token}`
+      `ws://localhost/ws/track/live-share/${user.id}/${agentAssignment.tracking_code}?token=${token}`
     );
     // const socket = new WebSocket(
     //   `${BACKEND_WEBSOCKET}/api/track/live-share/${user.id}/${agentAssignment.tracking_code}?token=${token}`

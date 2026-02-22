@@ -58,7 +58,7 @@ function CustomerLiveTrack() {
                 if (!user?.id || !token || !tracking_code) return;
                 
                 const socket = new WebSocket(
-                    `ws://localhost:8000/api/track/${user.id}/${tracking_code}?token=${token}`
+                    `ws://localhost/ws/track/${user.id}/${tracking_code}?token=${token}`
                 );
         //         const socket = new WebSocket(
         //             `${BACKEND_WEBSOCKET}/api/track/${user.id}/${tracking_code}?token=${token}`

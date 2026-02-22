@@ -50,10 +50,10 @@ app.add_middleware(
 Including the routers
 '''
 app.include_router(users.router,prefix="/api") # Router for users
-app.include_router(parcels.router,prefix="/api") # Router for parcels
-app.include_router(agents.router,prefix="/api") # Router for agents
+app.include_router(parcels.router) # Router for parcels
+app.include_router(agents.router) # Router for agents
 app.include_router(delivery.router,prefix="/api") # Router for delivery
-app.include_router(track.router,prefix="/api") # Router for live-track
+app.include_router(track.router,prefix="/ws") # Router for live-track
 
 
 @app.get("/")

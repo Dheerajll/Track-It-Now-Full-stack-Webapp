@@ -50,7 +50,7 @@ function AgentLiveTrack() {
 
     console.log("Connecting WebSocket…");
     const socket = new WebSocket(
-      `ws://localhost:8000/api/agent/go-online/${user.id}?token=${token}`
+      `ws://localhost/ws/agent/go-online/${user.id}?token=${token}`
     );
     ws.current = socket;
 

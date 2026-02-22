@@ -2,7 +2,7 @@ import axios from "axios";
 import { ACCESS_TOKEN, BACKEND } from "./constants";
 
 const api = axios.create({
-    baseURL: "http://localhost:8000",
+    baseURL: "",
     // baseURL: `${BACKEND}`,
     withCredentials: true,
 });
